@@ -42,19 +42,19 @@ const heroSlide = (name: string, alt: string, caption: string, to: string, focus
 });
 
 export const heroSlides = [
-  heroSlide('slide-1', 'Kenworth flatbed truck on a wet highway', 'Freight Hauling', '/freight-hauling', 45),
+  heroSlide('slide-1', 'Black semi hauling a tarped wide load with red oversize flags', 'Wide & Oversize Shipments', '/wide-oversize-shipments', 70),
   heroSlide('slide-2', 'Flatbed truck on an open highway', 'All Flatbed Services', '/services', 62),
   heroSlide('slide-3', 'Flatbed semi hauling a specialized load', 'Specialized Shipments', '/specialized-shipments', 68),
-  heroSlide('slide-4', 'Freightliner flatbed truck on the road', 'Drive With Us', '/drive-with-us', 38),
+  heroSlide('slide-4', 'Red Peterbilt flatbed hauling strapped lumber on the highway', 'Lumber Hauling', '/lumber-hauling', 68),
 ];
 
 // A 32px blurred copy of the first photo (~260 bytes), shown instantly while the real photo downloads.
 // Regenerate it if you replace slide-1.
 export const heroPlaceholder =
-  'data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAQBQCdASogABUAPuFeqU2opSQiMAwBEBwJbACdMoADQH/HVEzcW1Z8OB81U65EPU3gAP7TVC6HBMfm0z9CF4mQLeeZ6shQcFyUwkFGauPn+4KHMQ4p9XMnyLMuYE3ZqMpn6HXXZxPZqImePfrG+moWRae2T1jnc4yxqV0ubV2oFA/btR62Djgc82rbY0v+sZyItJevPKf9+/TpYMtmsX5Jturd8+FLke+KakJF4SAAAA==';
+  'data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBACdASogABIAPuVepE2pJSMiMAwBIByJbAB3AAPmDjkhysa2/VG0OrKHv2AA8cjtVZKOOzsG2FSKMqjAD5H+N/UClND1nA48ezSgRllkowtCyct//60zAXwPjYm6I//+78TKCLdspDSZ9KPz5h5h+U1Npx9RPrIN/skH5heY30xRtd+11CCfPNrprHiiX+j+8vWNM7CFCWGorv7/DRx8UjRVAjOs4AA=';
 
 // Words that rotate in the hero subheadline.
-export const heroCargo = ['Machinery', 'Lumber', 'Steel', 'Oversize Loads', 'Specialized Freight'];
+export const heroCargo = ['Oversize Loads', 'Lumber', 'Machinery', 'Steel', 'Specialized Freight'];
 
 // Quick facts shown along the bottom of the hero.
 export const heroFacts = [`Since ${brand.founded}`, `${brand.trucks}-Truck Fleet`, 'Canada ⇄ USA Only', 'Wide & Oversize Loads'];
