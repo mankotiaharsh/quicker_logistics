@@ -137,7 +137,7 @@ export default function PrivacyPolicy() {
             <h2 id="outside-canada">6. Information stored or processed outside Canada</h2>
             <p>
               Because we haul freight between Canada and the United States, some personal information is shared with parties in the United States,
-              including U.S. customs authorities and consignees. This website is hosted by Cloudflare, Inc. (Cloudflare Pages) and served from
+              including U.S. customs authorities and consignees. This website is hosted by Cloudflare, Inc. (Cloudflare Workers) and served from
               Cloudflare’s global network, and uses services from Google and Web3Forms, all of which may store or process information in the United
               States or other countries.
               Information held outside Canada is subject to the laws of that country and may be accessible to its courts, law enforcement and national
@@ -151,7 +151,7 @@ export default function PrivacyPolicy() {
             </p>
             <ul>
               <li>
-                <strong>Cloudflare</strong> (Cloudflare, Inc., through Cloudflare Pages) hosts this website and serves it from Cloudflare’s global
+                <strong>Cloudflare</strong> (Cloudflare, Inc., through Cloudflare Workers) hosts this website and serves it from Cloudflare’s global
                 network. Like most web hosts, it may log visitors’ IP addresses and request data (such as the pages requested, date and time, and
                 browser type) for security and performance purposes.
               </li>

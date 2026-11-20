@@ -32,8 +32,8 @@ src/
 │   └── InnerPages.tsx      ← Services, About, Drive With Us, FAQ, legal, 404
 └── styles/global.css
 public/images/              ← photos and flags (sources in public/images/CREDITS.md)
-public/_headers             ← Cloudflare Pages caching + security headers
-public/_redirects           ← Cloudflare Pages path redirects (www → non-www is a dashboard rule, see below)
+public/_headers             ← Cloudflare caching + security headers (copied into dist/)
+wrangler.jsonc              ← Cloudflare Workers config: serves dist/ as static assets
 ```
 
 ## Routes
@@ -57,12 +57,16 @@ Put your Web3Forms access key in `WEB3FORMS_ACCESS_KEY` at the top of `src/pages
 
 ## Deployment
 
-- **Hosting:** Cloudflare Pages, connected directly to this GitHub repo. No GitHub Action is used.
-- **Build settings:** build command `npm run build` · output directory `dist` · Node 22 (from `.nvmrc`).
-- **Deploys:** every push to `main` is built and deployed automatically by Cloudflare.
+- **Hosting:** Cloudflare Workers (static assets only, no Worker script), connected to this GitHub repo with Workers Builds.
+  No GitHub Action is used.
+- **Config:** `wrangler.jsonc` names the project `quicker-logistics` (must match the Cloudflare project name) and serves
+  `./dist` as static assets with `not_found_handling: "single-page-application"`. Having this file also stops
+  `wrangler deploy` from trying to auto-configure Vite, which needs Vite 6+ (this project stays on Vite 5).
+- **Build:** `npm run build` → `dist/` · Node 22 (from `.nvmrc`). Cloudflare then runs `npx wrangler deploy`.
+- **Deploys:** every push to `main` is built and deployed automatically.
 - **Domain:** `quickerlogistics.ca` is registered at Squarespace; its DNS is managed in Cloudflare.
 - **Headers:** `public/_headers` (copied into `dist/`) sets caching and basic security headers.
-- **www → non-www:** Cloudflare Pages' `_redirects` can't redirect a whole domain, so this is a dashboard rule:
+- **www → non-www:** done with a Cloudflare Redirect Rule (domain-level redirects can't go in a `_redirects` file):
   `quickerlogistics.ca` → Rules → Redirect Rules → "Redirect from WWW to root" (301), with the `www` DNS record proxied.
 
 Live site: https://quickerlogistics.ca/
