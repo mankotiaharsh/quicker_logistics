@@ -6,7 +6,7 @@ import { Link } from '../router';
 import { PageHero } from '../components/Sections';
 import { brand, contact } from '../data/site';
 
-const LAST_UPDATED = 'November 9, 2026';
+const LAST_UPDATED = 'November 20, 2026';
 
 // The site's router uses the URL hash (#/contact), so plain "#section" links would change page.
 // This scrolls to a section on this page instead.
@@ -137,9 +137,11 @@ export default function PrivacyPolicy() {
             <h2 id="outside-canada">6. Information stored or processed outside Canada</h2>
             <p>
               Because we haul freight between Canada and the United States, some personal information is shared with parties in the United States,
-              including U.S. customs authorities and consignees. This website is also hosted by GitHub (GitHub Pages) and uses services from Google,
-              which may store or process information in the United States or other countries. Information held outside Canada is subject to the laws
-              of that country and may be accessible to its courts, law enforcement and national security authorities.
+              including U.S. customs authorities and consignees. This website is hosted by Cloudflare, Inc. (Cloudflare Pages) and served from
+              Cloudflare’s global network, and uses services from Google and Web3Forms, all of which may store or process information in the United
+              States or other countries.
+              Information held outside Canada is subject to the laws of that country and may be accessible to its courts, law enforcement and national
+              security authorities.
             </p>
 
             <h2 id="cookies">7. Cookies and third-party services</h2>
@@ -149,9 +151,15 @@ export default function PrivacyPolicy() {
             </p>
             <ul>
               <li>
-                <strong>GitHub Pages</strong> hosts this website. GitHub logs visitors’ IP addresses for security purposes, as described in{' '}
-                <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" target="_blank" rel="noopener noreferrer">
-                  GitHub’s Pages documentation
+                <strong>Cloudflare</strong> (Cloudflare, Inc., through Cloudflare Pages) hosts this website and serves it from Cloudflare’s global
+                network. Like most web hosts, it may log visitors’ IP addresses and request data (such as the pages requested, date and time, and
+                browser type) for security and performance purposes.
+              </li>
+              <li>
+                <strong>Web3Forms</strong> delivers the messages you send through our Contact and Send a Resume forms to our inbox. It receives
+                the information you type into the form; see the{' '}
+                <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">
+                  Web3Forms privacy policy
                 </a>
                 .
               </li>

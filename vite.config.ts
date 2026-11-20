@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  // GitHub Pages serves the site from /<repo-name>/
-  base: '/quicker_logistics/',
+  // Served from the root of https://quickerlogistics.ca/
+  base: '/',
   plugins: [react()],
 });

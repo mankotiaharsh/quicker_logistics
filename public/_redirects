@@ -1,0 +1,12 @@
+# Cloudflare Pages redirects (copied to dist/ by Vite; read by Pages, not served as a file).
+#
+# NOTE: www -> non-www can NOT be done in this file. Cloudflare Pages' _redirects only accepts
+# path sources (like /old-page); domain-level sources such as https://www.quickerlogistics.ca/*
+# are not supported and would be ignored. Set it up in the Cloudflare dashboard instead:
+#   quickerlogistics.ca zone -> Rules -> Redirect Rules -> template "Redirect from WWW to root"
+#   (301, preserve path and query string). The www DNS record must be proxied (orange cloud).
+#
+# The intended rule, kept here for reference only:
+# https://www.quickerlogistics.ca/* https://quickerlogistics.ca/:splat 301
+#
+# Add path redirects below this line, one per line:  /old-path  /new-path  301
