@@ -19,7 +19,14 @@ const staticRoutes: Record<string, () => ReactElement> = {
   '/faq': () => <FaqPage />,
   '/contact': () => <Contact />,
   '/send-a-resume': () => (
-    <Contact title="Send a Resume" intro="Tell us about your driving experience and we'll be in touch." topic="Driving Opportunities" />
+    <Contact
+      title="Send a Resume"
+      intro="Want to drive cross-border with us? Call or email us and tell us about your experience."
+      heading="Drive cross-border with us"
+      text="Experienced Class 1 / CDL-A drivers: get in touch with Mandeep directly to talk about joining the team."
+      emailSubject="Driver application – Quicker Logistics Inc"
+      note="Please tell us your licence class (Class 1 / CDL-A), years of driving and cross-border experience, and whether you can cross the Canada–USA border. If you email, attach your resume."
+    />
   ),
   '/privacy-policy': () => <PrivacyPolicy />,
 };

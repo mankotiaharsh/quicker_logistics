@@ -50,6 +50,12 @@ export default function Footer() {
                 <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
               </span>
             </li>
+            {contact.email && (
+              <li>
+                <Icon name="mail" />
+                <a href={contact.emailHref()}>{contact.email}</a>
+              </li>
+            )}
           </ul>
           <Link to="/contact" className="btn btn--primary footer__cta">
             Get a Quote

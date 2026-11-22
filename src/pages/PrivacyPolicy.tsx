@@ -6,7 +6,7 @@ import { Link } from '../router';
 import { PageHero } from '../components/Sections';
 import { brand, contact } from '../data/site';
 
-const LAST_UPDATED = 'November 20, 2026';
+const LAST_UPDATED = 'November 22, 2026';
 
 // The site's router uses the URL hash (#/contact), so plain "#section" links would change page.
 // This scrolls to a section on this page instead.
@@ -76,12 +76,12 @@ export default function PrivacyPolicy() {
             <p>We collect only the information we need. Depending on how you deal with us, this may include:</p>
             <ul>
               <li>
-                <strong>When you contact us or request a quote</strong> (by phone, email or our contact form): your name, email address, phone number,
+                <strong>When you contact us or request a quote</strong> (by phone or email): your name, email address, phone number,
                 company, the subject of your enquiry and anything you include in your message, such as pickup and delivery locations and freight
                 details.
               </li>
               <li>
-                <strong>When you apply to drive with us</strong> (through the “Send a Resume” form or by phone): your contact details and the work
+                <strong>When you apply to drive with us</strong> (by phone or email): your contact details and the work
                 history, licence and qualification information you choose to share with us.
               </li>
               <li>
@@ -138,7 +138,7 @@ export default function PrivacyPolicy() {
             <p>
               Because we haul freight between Canada and the United States, some personal information is shared with parties in the United States,
               including U.S. customs authorities and consignees. This website is hosted by Cloudflare, Inc. (Cloudflare Workers) and served from
-              Cloudflare’s global network, and uses services from Google and Web3Forms, all of which may store or process information in the United
+              Cloudflare’s global network, and uses services from Google, all of which may store or process information in the United
               States or other countries.
               Information held outside Canada is subject to the laws of that country and may be accessible to its courts, law enforcement and national
               security authorities.
@@ -154,14 +154,6 @@ export default function PrivacyPolicy() {
                 <strong>Cloudflare</strong> (Cloudflare, Inc., through Cloudflare Workers) hosts this website and serves it from Cloudflare’s global
                 network. Like most web hosts, it may log visitors’ IP addresses and request data (such as the pages requested, date and time, and
                 browser type) for security and performance purposes.
-              </li>
-              <li>
-                <strong>Web3Forms</strong> delivers the messages you send through our Contact and Send a Resume forms to our inbox. It receives
-                the information you type into the form; see the{' '}
-                <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">
-                  Web3Forms privacy policy
-                </a>
-                .
               </li>
               <li>
                 <strong>Google Fonts</strong> provides the website’s fonts. According to Google, the Fonts service does not set cookies; see{' '}

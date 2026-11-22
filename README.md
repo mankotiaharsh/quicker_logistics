@@ -28,7 +28,7 @@ src/
 ├── pages/
 │   ├── Home.tsx
 │   ├── ServicePage.tsx     ← template used by all service pages
-│   ├── Contact.tsx         ← contact form (also used for "Send a Resume")
+│   ├── Contact.tsx         ← contact details page (also used for "Send a Resume")
 │   └── InnerPages.tsx      ← Services, About, Drive With Us, FAQ, legal, 404
 └── styles/global.css
 public/images/              ← photos and flags (sources in public/images/CREDITS.md)
@@ -49,11 +49,11 @@ Routes use hash URLs (e.g. `/#/contact`), so every page is served by `index.html
 Change text, services, phone number and images in `src/data/site.ts`.
 To use your own photos, replace the files in `public/images/` keeping the same names.
 
-## Contact form
+## Contact page
 
-The Contact and Send a Resume forms post to [Web3Forms](https://web3forms.com), which emails each submission.
-Put your Web3Forms access key in `WEB3FORMS_ACCESS_KEY` at the top of `src/pages/Contact.tsx`
-(the key is meant to be public; it only allows sending to your inbox).
+There is no contact form. The Contact and Send a Resume pages show the phone number, email and office address
+(with map and directions). All of these come from `contact` in `src/data/site.ts`; set the email address in the
+`email` constant there. While it is empty, the email is simply hidden.
 
 ## Deployment
 

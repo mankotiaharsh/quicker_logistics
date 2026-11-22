@@ -22,8 +22,8 @@ const RULES: [selector: string, variant: Variant][] = [
   ['.faq__item', 'unfold'],
   ['.cta-band', 'wipe'], // orange band wipes across...
   ['.cta-band__inner > *', 'late'], // ...then its text and button rise in
-  ['.contact__info', 'from-left'],
-  ['.form', 'from-right'],
+  ['.contact-hero > *', 'fade-up'], // heading, phone number and buttons rise in one after another
+  ['.contact-map > *', 'fade-up'],
   ['.section-head', 'fade-up'],
   ['.stats__title', 'fade-up'],
 ];

@@ -74,11 +74,17 @@ const addressFull = `${streetLine}, ${cityLine}, ${address.country}`;
 // Map look-ups work best without the office number.
 const mapsQuery = encodeURIComponent(`${address.street}, ${cityLine}, ${address.country}`);
 
+// ─── EMAIL: put the business email address here (e.g. 'info@quickerlogistics.ca'). ───
+// While it is empty, the email is simply not shown anywhere on the site.
+const email: string = '';
+
 export const contact = {
   person: 'Mandeep Singh',
   phone: '+1 306-514-1390',
   phoneDisplay: '+1 306-514-1390',
   phoneHref: 'tel:+13065141390',
+  email,
+  emailHref: (subject?: string) => `mailto:${email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`,
   address: { ...address, streetLine, cityLine },
   addressFull,
   mapsUrl: `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`,
@@ -189,7 +195,10 @@ export const faqs = [
   { q: 'Can you move wide or oversize loads?', a: 'Yes. We handle over-width and over-dimensional shipments, including the permits and routing they need.' },
   { q: 'How long have you been in business?', a: `${brand.name} has been hauling freight since ${brand.founded}.` },
   { q: 'How big is your fleet?', a: `We run a fleet of ${brand.trucks} trucks.` },
-  { q: 'How can I get a quote?', a: `Call ${contact.person} at ${contact.phone}, or use the form on our Contact page.` },
+  {
+    q: 'How can I get a quote?',
+    a: `Call ${contact.person} at ${contact.phone}${contact.email ? `, or email ${contact.email}` : ''}. All our contact details are on the Contact page.`,
+  },
 ];
 
 export const footerColumns: { title: string; links: NavItem[] }[] = [
