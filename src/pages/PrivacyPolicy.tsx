@@ -221,6 +221,8 @@ export default function PrivacyPolicy() {
               {contact.address.cityLine}, {contact.address.country}
               <br />
               Phone: <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+              <br />
+              Email: <a href={contact.emailHref('Privacy request')}>{contact.email}</a>
             </address>
             <p>
               If you are not satisfied with our response, you may file a complaint with the{' '}

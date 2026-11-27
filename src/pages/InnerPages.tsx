@@ -1,7 +1,7 @@
 // Inner pages built from shared sections.
 import { Link } from '../router';
-import { brand, contact, images } from '../data/site';
-import { Careers, ContactCta, Faq, HistoryBand, PageHero, Process, SectionHead, ServicesGrid, Stats } from '../components/Sections';
+import { brand, contact, images, services } from '../data/site';
+import { Careers, ContactCta, Faq, Flags, PageHero, Process, SectionHead, ServicesGrid, Stats } from '../components/Sections';
 import { Icon } from '../components/Icons';
 
 export function ServicesPage() {
@@ -15,21 +15,32 @@ export function ServicesPage() {
   );
 }
 
+// "Our Commitment" points on the About page.
+const commitments = [
+  { title: 'Reliable Transportation', text: 'Dedicated to safe and dependable freight movement.' },
+  { title: 'On-Time Performance', text: 'Focused on meeting pickup and delivery commitments.' },
+  { title: 'Professional Service', text: 'Building strong relationships through communication and accountability.' },
+  { title: 'Cross-Border Expertise', text: 'Connecting Canadian and US markets with dependable transportation solutions.' },
+  { title: 'Customer Satisfaction', text: 'Every shipment receives the attention and care it deserves.' },
+];
+
 export function AboutPage() {
   return (
     <>
-      <PageHero title={`About ${brand.name}`} subtitle={`Cross-border trucking since ${brand.founded}.`} image={images.about} />
+      <PageHero title="About Us" subtitle={`Cross-border trucking from ${contact.address.city}, ${contact.address.province} since ${brand.founded}.`} image={images.about} />
+
       <section className="section">
         <div className="container split">
           <div>
-            <SectionHead
-              eyebrow="Who We Are"
-              title="A Cross-Border Carrier You Can Reach Directly"
-              text={`${brand.name} was established in ${brand.founded} and is based in ${contact.address.city}, ${contact.address.province}. We run a fleet of ${brand.trucks} trucks dedicated to hauling freight from Canada to the USA and back.`}
-            />
+            <SectionHead eyebrow="Who We Are" title="Moving Freight. Building Trust. Delivering Excellence." />
             <p className="lead">
-              We specialize in machinery, lumber, wide/oversize and specialized shipments. Because we're a smaller fleet, you deal directly with{' '}
-              {contact.person}, with no call centre in between.
+              At <strong>{brand.shortName}</strong>, we believe logistics is more than moving freight from one destination to another. It’s about
+              building lasting relationships, delivering dependable service, and keeping businesses moving forward.
+            </p>
+            <p className="lead">
+              Established in {brand.founded}, {brand.shortName} has grown into a trusted transportation partner, providing reliable freight
+              solutions across Canada and the United States. With a fleet of {brand.trucks} trucks and expertise across {services.length} freight
+              specialties, we are committed to delivering safe, efficient, and dependable transportation services.
             </p>
             <a href={contact.phoneHref} className="btn btn--primary">
               Call {contact.phoneDisplay}
@@ -40,9 +51,63 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+
       <Stats />
-      <HistoryBand />
-      <ContactCta />
+
+      <section className="section section--dark">
+        <div className="container">
+          <div className="center mb">
+            <Flags size={40} />
+          </div>
+          <SectionHead
+            light
+            center
+            eyebrow="Cross-Border Network"
+            title="Connecting Canada and the USA"
+            text="Our cross-border transportation network connects businesses across Canada and the United States. We understand the importance of on-time deliveries, clear communication, and professional handling of every shipment."
+          />
+        </div>
+      </section>
+
+      <section className="section section--alt">
+        <div className="container">
+          <SectionHead center eyebrow="What We Stand For" title="Our Commitment" />
+          {/* A road down the middle with each commitment as a numbered stop, alternating sides */}
+          <ol className="commit-road">
+            {commitments.map((c, i) => (
+              <li key={c.title} className="commit-stop">
+                <span className="commit-stop__num">{String(i + 1).padStart(2, '0')}</span>
+                <div className="commit-stop__body">
+                  <h3>{c.title}</h3>
+                  <p>{c.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container container--narrow vision">
+          <span className="eyebrow">Our Vision</span>
+          <p className="vision__text">
+            To become a leading transportation partner in North America by continuously improving our services, strengthening customer
+            relationships, and delivering logistics solutions businesses can count on.
+          </p>
+        </div>
+      </section>
+
+      <section className="cta-band">
+        <div className="container cta-band__inner">
+          <div>
+            <p className="cta-band__kicker">{brand.shortName}</p>
+            <h2>Your Freight. Our Commitment. Every Mile Matters.</h2>
+          </div>
+          <a href={contact.phoneHref} className="btn btn--dark btn--lg">
+            Call {contact.phoneDisplay}
+          </a>
+        </div>
+      </section>
     </>
   );
 }

@@ -22,6 +22,9 @@ const RULES: [selector: string, variant: Variant][] = [
   ['.faq__item', 'unfold'],
   ['.cta-band', 'wipe'], // orange band wipes across...
   ['.cta-band__inner > *', 'late'], // ...then its text and button rise in
+  ['.commit-road > :nth-child(odd)', 'from-left'], // About: road stops slide in from their own side
+  ['.commit-road > :nth-child(even)', 'from-right'],
+  ['.vision', 'blur'], // About: vision statement comes into focus
   ['.contact-hero > *', 'fade-up'], // heading, phone number and buttons rise in one after another
   ['.contact-map > *', 'fade-up'],
   ['.section-head', 'fade-up'],

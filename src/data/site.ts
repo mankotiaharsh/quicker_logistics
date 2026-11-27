@@ -27,6 +27,12 @@ export const images = {
   logo: img('logo.png'),
 };
 
+// Photos that fade through the "For Shippers" section on the home page.
+export const shipperPhotos = [
+  { src: img('shipper-2.webp'), alt: 'Red Peterbilt hauling construction equipment on a winter mountain highway' },
+  { src: img('shipper-3.webp'), alt: 'Heavy-haul truck moving a large tank on a snowy highway' },
+];
+
 // Flatbed photos that fade through the home page hero.
 // Each lives in /public/images/hero as <name>-1600.webp (desktop) and <name>-900.webp (mobile).
 // To use your own photos, export them as 1600px and 900px wide WebP files with the same names.
@@ -76,7 +82,7 @@ const mapsQuery = encodeURIComponent(`${address.street}, ${cityLine}, ${address.
 
 // ─── EMAIL: put the business email address here (e.g. 'info@quickerlogistics.ca'). ───
 // While it is empty, the email is simply not shown anywhere on the site.
-const email: string = '';
+const email: string = 'quickerlogistics@gmail.com';
 
 export const contact = {
   person: 'Mandeep Singh',

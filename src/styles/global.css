@@ -398,6 +398,15 @@ p { margin: 0 0 1rem; }
 .split--reverse > :first-child { order: 2; }
 .split__media { position: relative; }
 .split__media img { border-radius: var(--radius); box-shadow: var(--shadow); width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* "For Shippers" photo slideshow: photos crossfade in a 4:3 frame */
+.shipper-gallery { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--gray-100); }
+.split__media .shipper-gallery img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 0; box-shadow: none; opacity: 0; transform: scale(1.04); transition: opacity 1.2s ease, transform 6s ease-out; }
+.split__media .shipper-gallery img.is-active { opacity: 1; transform: scale(1); }
+.shipper-gallery__dots { position: absolute; top: 1rem; right: 1rem; z-index: 1; display: flex; gap: 0.4rem; padding: 0.4rem 0.55rem; border-radius: 50px; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(4px); }
+.shipper-gallery__dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.55); cursor: pointer; transition: background 0.2s, transform 0.2s; }
+.shipper-gallery__dots button.is-active { background: var(--white); transform: scale(1.25); }
+@media (prefers-reduced-motion: reduce) { .split__media .shipper-gallery img { transition: none; transform: none; } }
+
 .split__note {
   position: absolute;
   bottom: -1.2rem;
@@ -541,6 +550,67 @@ p { margin: 0 0 1rem; }
 .faq__item.is-open .faq__answer > p { padding-bottom: 1.25rem; }
 
 /* Contact */
+/* About: "Our Commitment" as stops along a road (dark lane, dashed centre line), alternating sides */
+.commit-road { --stop: 58px; position: relative; max-width: 980px; margin: 0 auto; padding: 0; list-style: none; }
+.commit-road::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--stop) / 2);
+  bottom: calc(var(--stop) / 2);
+  left: 50%;
+  width: 16px;
+  margin-left: -8px;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0 12px, transparent 12px 24px) center / 2px 100% no-repeat,
+    var(--navy);
+}
+.commit-stop { position: relative; width: 50%; min-height: var(--stop); padding: 0 calc(var(--stop) / 2 + 2rem) 2.8rem 0; text-align: right; }
+.commit-stop:nth-child(even) { margin-left: 50%; padding: 0 0 2.8rem calc(var(--stop) / 2 + 2rem); text-align: left; }
+.commit-stop:last-child { padding-bottom: 0; }
+.commit-stop__num {
+  position: absolute;
+  top: 0;
+  right: calc(var(--stop) / -2);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--stop);
+  height: var(--stop);
+  border-radius: 50%;
+  background: var(--white);
+  border: 3px solid var(--brand);
+  color: var(--brand);
+  font-family: var(--font-head);
+  font-size: 1.3rem;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(6, 41, 79, 0.15);
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+.commit-stop:nth-child(even) .commit-stop__num { right: auto; left: calc(var(--stop) / -2); }
+.commit-stop:hover .commit-stop__num { background: var(--brand); color: var(--white); transform: scale(1.08); }
+.commit-stop__body { padding-top: 0.6rem; }
+.commit-stop h3 { margin: 0 0 0.35rem; font-size: 1.3rem; color: var(--navy); transition: color 0.25s; }
+.commit-stop:hover h3 { color: var(--brand); }
+.commit-stop p { margin: 0; color: var(--gray-600); max-width: 380px; display: inline-block; }
+
+/* phones: road on the left, every stop beside it */
+@media (max-width: 760px) {
+  .commit-road { --stop: 48px; }
+  .commit-road::before { left: calc(var(--stop) / 2); }
+  .commit-stop, .commit-stop:nth-child(even) { width: 100%; margin-left: 0; padding: 0 0 2.2rem calc(var(--stop) + 1.2rem); text-align: left; }
+  .commit-stop__num, .commit-stop:nth-child(even) .commit-stop__num { left: 0; right: auto; font-size: 1.1rem; }
+  .commit-stop__body { padding-top: 0.35rem; }
+}
+
+/* About: vision statement */
+.vision { text-align: center; }
+.vision .eyebrow { padding: 0 2.2rem; }
+.vision .eyebrow::after { content: ''; position: absolute; right: 0; top: 50%; width: 1.6rem; height: 3px; background: repeating-linear-gradient(90deg, var(--road) 0 6px, transparent 6px 10px); }
+.vision__text { margin: 0.6rem auto 0; max-width: 760px; font-family: var(--font-head); font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.35; color: var(--navy); }
+.cta-band__kicker { margin: 0 0 0.3rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); }
+
+
 /* Contact: phone-first. Centered heading + very large phone number + buttons, then address bar and map */
 .contact-hero { text-align: center; }
 .contact-hero .section-head, .contact-hero h2 { margin-inline: auto; }

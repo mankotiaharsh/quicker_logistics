@@ -2,7 +2,7 @@
 // inner pages reuse a subset.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type TouchEvent } from 'react';
 import { Link } from '../router';
-import { brand, contact, faqs, heroCargo, heroFacts, heroPlaceholder, heroSlides, images, processSteps, services, stats, type Service } from '../data/site';
+import { brand, contact, faqs, heroCargo, heroFacts, heroPlaceholder, heroSlides, images, shipperPhotos, processSteps, services, stats, type Service } from '../data/site';
 import { Icon } from './Icons';
 
 export function SectionHead({ eyebrow, title, text, center = false, light = false }: {
@@ -383,12 +383,51 @@ const shipperChecks = [
   'Direct line to owner',
 ];
 
+// Small crossfading slideshow of shipper photos, with dots to pick one.
+// It holds still for visitors who prefer reduced motion.
+function ShipperGallery() {
+  const [current, setCurrent] = useState(0);
+  useEffect(() => {
+    if (shipperPhotos.length < 2 || prefersReducedMotion()) return;
+    const id = window.setTimeout(() => setCurrent((c) => (c + 1) % shipperPhotos.length), 4500);
+    return () => window.clearTimeout(id);
+  }, [current]);
+
+  return (
+    <div className="shipper-gallery">
+      {shipperPhotos.map((p, i) => (
+        <img
+          key={p.src}
+          src={p.src}
+          alt={i === current ? p.alt : ''}
+          aria-hidden={i !== current}
+          loading="lazy"
+          decoding="async"
+          className={i === current ? 'is-active' : ''}
+        />
+      ))}
+      <div className="shipper-gallery__dots" role="group" aria-label="Photos">
+        {shipperPhotos.map((p, i) => (
+          <button
+            key={p.src}
+            type="button"
+            className={i === current ? 'is-active' : ''}
+            aria-label={`Show photo ${i + 1} of ${shipperPhotos.length}: ${p.alt}`}
+            aria-current={i === current}
+            onClick={() => setCurrent(i)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ShipperSection() {
   return (
     <section className="section">
       <div className="container split">
         <div className="split__media">
-          <img src={images.fleet} alt="Flatbed and semi trucks parked at a truck stop" loading="lazy" />
+          <ShipperGallery />
           <div className="split__note">
             <Flags size={18} /> Serving Canada ⇄ USA cross-border lanes
           </div>
